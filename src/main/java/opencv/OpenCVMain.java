@@ -2,6 +2,7 @@ package opencv;
 
 import org.opencv.core.Mat;
 import org.opencv.core.MatOfByte;
+import org.opencv.core.Size;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 
@@ -29,6 +30,20 @@ public class OpenCVMain {
         Mat greyscale = new Mat();
         Imgproc.cvtColor(original, greyscale, Imgproc.COLOR_RGB2GRAY);
         return greyscale;
+    }
+
+    //expects a scaling ratio (e.g., 0.5 for half size, 2.0 for double size)
+    protected Mat resize(Mat orginal, double ratio) {
+        Mat resized = new Mat();
+        Imgproc.resize(
+                orginal,
+                resized,
+                new Size(),
+                ratio,
+                ratio,
+                Imgproc.INTER_LINEAR
+        );
+        return resized;
     }
 
 

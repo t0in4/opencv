@@ -45,6 +45,7 @@ public class Main {
         String dir = "images/";
         Path imagePath = Paths.get(dir, "image.jpg").toAbsolutePath().normalize();
         Path savePath = Paths.get(dir, "image2.jpg").toAbsolutePath().normalize();
+        Path savePath2 = Paths.get(dir, "image3.jpg").toAbsolutePath().normalize();
         OpenCVMain openCVMain = new OpenCVMain();
 
         Mat image = openCVMain.loadImage(imagePath);
@@ -54,7 +55,10 @@ public class Main {
         }
 
         Mat greyscale = openCVMain.toGreyScale(image);
+        Mat resizeImage = openCVMain.resize(image, 0.5);
 
         openCVMain.saveImage(greyscale, savePath);
+        openCVMain.saveImage(resizeImage, savePath2);
+
     }
 }
