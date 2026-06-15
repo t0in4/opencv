@@ -3,6 +3,7 @@ package opencv;
 import nu.pattern.OpenCV;
 import org.opencv.core.Core;
 import org.opencv.core.Mat;
+import org.opencv.core.Scalar;
 
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -46,6 +47,8 @@ public class Main {
         Path imagePath = Paths.get(dir, "image.jpg").toAbsolutePath().normalize();
         Path savePath = Paths.get(dir, "image2.jpg").toAbsolutePath().normalize();
         Path savePath2 = Paths.get(dir, "image3.jpg").toAbsolutePath().normalize();
+        Path savePath3 = Paths.get(dir, "image4.jpg").toAbsolutePath().normalize();
+        Path savePath4 = Paths.get(dir, "image5.jpg").toAbsolutePath().normalize();
         OpenCVMain openCVMain = new OpenCVMain();
 
         Mat image = openCVMain.loadImage(imagePath);
@@ -56,9 +59,13 @@ public class Main {
 
         Mat greyscale = openCVMain.toGreyScale(image);
         Mat resizeImage = openCVMain.resize(image, 0.5);
+        CropResult cropImage = openCVMain.centerCrop(image, 200);
+        Mat border = openCVMain.drawRectangleWithText(image, cropImage.rect, new Scalar(0,255,0), "Cropped Area");
 
         openCVMain.saveImage(greyscale, savePath);
         openCVMain.saveImage(resizeImage, savePath2);
+        openCVMain.saveImage(cropImage.croppedMat, savePath3);
+        openCVMain.saveImage(border, savePath4);
 
     }
 }

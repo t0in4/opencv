@@ -1,8 +1,6 @@
 package opencv;
 
-import org.opencv.core.Mat;
-import org.opencv.core.MatOfByte;
-import org.opencv.core.Size;
+import org.opencv.core.*;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 
@@ -46,6 +44,20 @@ public class OpenCVMain {
         return resized;
     }
 
+    protected CropResult centerCrop(Mat original, int cropSize) {
+        int centerX = original.cols() / 2;
+        int centerY = original.rows() / 2;
+        int startX = centerX - (cropSize / 2);
+        int startY = centerY - (cropSize / 2);
+        startX = Math.max(0, startX);
+        startY = Math.max(0, startY);
+        int cropWidth = Math.min(cropSize, original.cols() - startX);
+        int cropHeight = Math.min(cropSize, original.rows() - startY);
+        Rect r = new Rect(startX, startY, cropWidth, cropHeight);
+        Mat cropped = new Mat(original, r);
+        return new CropResult(cropped, r);
+    }
+
 
     // transform a byte[]/java.io.InputStream to an org.opencv.core.Mat
     protected Mat fromStream(InputStream is) throws IOException {
@@ -61,6 +73,26 @@ public class OpenCVMain {
         MatOfByte output = new MatOfByte();
         Imgcodecs.imencode(".jpg", mat, output);
         return new ByteArrayInputStream(output.toArray());
+    }
+
+    // draw the boundaries of an object
+    protected Mat drawRectangleWithText(Mat original, Rect rectangle, Scalar color, String text) {
+        final double fontScale = 0.9d;
+        final int fontThickness = 3;
+        final int rectangleThickness = 3;
+        final int font = Imgproc.FONT_HERSHEY_SIMPLEX;
+
+        Mat destination = original.clone();
+
+        final Size textSize = Imgproc.getTextSize(text, font, fontScale, fontThickness, null);
+
+        if (textSize.width > rectangle.width) {
+            rectangle.width = (int) textSize.width;
+        }
+        Imgproc.rectangle(destination, rectangle, color, rectangleThickness);
+        Imgproc.putText(destination, text, new Point(rectangle.x, rectangle.y - 10),
+                font, fontScale, color, fontThickness);
+        return destination;
     }
 
 
